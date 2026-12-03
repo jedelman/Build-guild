@@ -1,0 +1,34 @@
+{
+  "lexicon": 1,
+  "id": "org.jason-edelman.jobs.lead",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A job listing someone found and is passing on. Public: it lives in the sharer's own repo. Facts are copied from the listing as stated; the summary and note are the sharer's own words, never the listing's text.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["url", "title", "createdAt"],
+        "properties": {
+          "url": { "type": "string", "format": "uri", "maxLength": 2048, "description": "The listing, canonicalized (see AGENTS.md): reports about the same listing are found by this value." },
+          "title": { "type": "string", "maxLength": 3000, "maxGraphemes": 300, "description": "The job title as the listing gives it." },
+          "hiringOrganization": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#organization" },
+          "jobLocation": { "type": "array", "maxLength": 20, "items": { "type": "ref", "ref": "community.lexicon.location.address" }, "description": "Where the work is, as stated." },
+          "workplace": { "type": "string", "maxLength": 32, "knownValues": ["onsite", "hybrid", "remote"] },
+          "applicantCountries": { "type": "array", "maxLength": 50, "items": { "type": "string", "minLength": 2, "maxLength": 2 }, "description": "For remote work: ISO 3166-1 alpha-2 codes of the countries applicants must be in, as stated (schema.org applicantLocationRequirements)." },
+          "employmentType": { "type": "array", "maxLength": 8, "items": { "type": "string", "maxLength": 32, "knownValues": ["FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"] }, "description": "Values follow schema.org employmentType." },
+          "monthsOfExperience": { "type": "integer", "minimum": 0, "description": "Minimum experience the listing asks for, in months. 0 means the listing says no experience is needed. Leave it out if the listing doesn't say." },
+          "baseSalary": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#salary" },
+          "datePosted": { "type": "string", "format": "datetime", "description": "As the listing states it." },
+          "validThrough": { "type": "string", "format": "datetime", "description": "Closing date, as the listing states it." },
+          "summary": { "type": "string", "maxLength": 10000, "maxGraphemes": 1000, "description": "What the job is, in the sharer's own words." },
+          "note": { "type": "string", "maxLength": 3000, "maxGraphemes": 300, "description": "Why it's being passed on, or who it might suit." },
+          "for": { "type": "array", "maxLength": 10, "items": { "type": "string", "format": "did" }, "description": "People this lead is meant for. Only accounts with a public seeking record whose status is open and whose welcome includes leads." },
+          "via": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "Another person's lead this one passes on, for attribution." },
+          "archive": { "type": "string", "format": "uri", "maxLength": 2048, "description": "A snapshot of the listing taken when it was shared, e.g. on web.archive.org." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

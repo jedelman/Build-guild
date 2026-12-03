@@ -1,33 +1,15 @@
 {
   "name": "build-guild",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Mutual aid for builders — team up like an MMORPG guild and combine your skill-peaks.",
+  "description": "Search for jobs together: a small atproto lexicon, and instructions any agent can follow.",
   "scripts": {
-    "build": "esbuild web/app.js --bundle --format=esm --target=es2020 --platform=browser --outfile=public/app.js --minify --legal-comments=none",
-    "dev": "npm run build && wrangler dev",
-    "db:migrate": "wrangler d1 migrations apply build_guild --local",
-    "db:migrate:remote": "wrangler d1 migrations apply build_guild --remote",
-    "db:seed": "wrangler d1 execute build_guild --local --file=./seed.sql",
-    "db:reset": "npm run db:migrate && npm run db:seed",
-    "deploy": "npm run build && wrangler deploy",
-    "test": "node --test"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.0",
-    "wrangler": "^4.0.0"
+    "test": "node --test",
+    "find": "node scripts/find.mjs"
   },
   "dependencies": {
-    "@atproto/api": "^0.20.7",
-    "@atproto/crypto": "^0.5.0",
-    "@atproto/oauth-client-browser": "^0.4.1",
-    "@opentelemetry/api": "^1.9.1",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.218.0",
-    "@opentelemetry/instrumentation": "^0.218.0",
-    "@opentelemetry/instrumentation-fetch": "^0.218.0",
-    "@opentelemetry/resources": "^2.7.1",
-    "@opentelemetry/sdk-trace-web": "^2.7.1",
-    "@opentelemetry/semantic-conventions": "^1.41.1"
+    "@atproto/lexicon": "^0.7.23",
+    "@atproto/syntax": "^0.8.0"
   }
 }

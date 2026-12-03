@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "org.jason-edelman.jobs.seeking",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "I'm looking for work, and this is the help I welcome. Public and opt-in: anyone, including a current employer, can read it. One per account.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": ["status", "createdAt"],
+        "properties": {
+          "status": { "type": "string", "maxLength": 32, "knownValues": ["open", "paused", "closed"], "description": "closed: found something, or stopped looking." },
+          "roles": { "type": "array", "maxLength": 20, "items": { "type": "string", "maxLength": 1000, "maxGraphemes": 100 }, "description": "Titles or kinds of work, in the person's words." },
+          "skills": { "type": "array", "maxLength": 50, "items": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#skill" } },
+          "places": { "type": "array", "maxLength": 20, "items": { "type": "ref", "ref": "community.lexicon.location.address" }, "description": "Where they can work. Locality and region are enough; never a street." },
+          "workplace": { "type": "array", "maxLength": 3, "items": { "type": "string", "maxLength": 32, "knownValues": ["onsite", "hybrid", "remote"] } },
+          "employmentType": { "type": "array", "maxLength": 8, "items": { "type": "string", "maxLength": 32, "knownValues": ["FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"] } },
+          "monthsOfExperience": { "type": "integer", "minimum": 0, "description": "Their own experience in the kind of work they want, in months. Optional." },
+          "welcome": { "type": "array", "maxLength": 8, "items": { "type": "string", "maxLength": 32, "knownValues": ["leads", "referrals", "review"] }, "description": "leads: send me listings (others may name me in a lead's for). referrals: introduce me where you work. review: read my résumé or application." },
+          "note": { "type": "string", "maxLength": 3000, "maxGraphemes": 300, "description": "What they're looking for, in their own words." },
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
