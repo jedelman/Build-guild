@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "org.jason-edelman.jobs.application",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "PRIVATE. One person's own tracker for one application. Never write it to a public repo: keep it in a personal space (atproto Spaces) or on the person's own machine. It lives in a shared schema so the person can change agents and keep their history.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["listing", "stage", "createdAt"],
+        "properties": {
+          "listing": { "type": "string", "format": "uri", "maxLength": 2048, "description": "The listing, canonicalized." },
+          "lead": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The lead it came from, if any." },
+          "title": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 },
+          "hiringOrganization": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#organization" },
+          "stage": { "type": "string", "maxLength": 64, "knownValues": ["saved", "applied", "screening", "interviewing", "offer", "accepted", "rejected", "withdrawn", "ghosted"] },
+          "history": { "type": "array", "maxLength": 100, "items": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#stageChange" }, "description": "Every stage, oldest first, so the record keeps its own trail." },
+          "nextStep": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#nextStep" },
+          "note": { "type": "string", "maxLength": 20000, "maxGraphemes": 2000 },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "lexicon": 1,
+  "id": "org.jason-edelman.jobs.defs",
+  "description": "Shared objects for searching for jobs together. Field names follow schema.org JobPosting where one exists.",
+  "defs": {
+    "organization": {
+      "type": "object",
+      "description": "The employer named in a listing (schema.org hiringOrganization).",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "maxLength": 1000, "maxGraphemes": 100 },
+        "url": { "type": "string", "format": "uri", "maxLength": 2048, "description": "The employer's own site, if the listing gives it." }
+      }
+    },
+    "salary": {
+      "type": "object",
+      "description": "Pay exactly as the listing states it, never estimated. Amounts are integers in the currency's minor unit, because atproto records have no floats: $17.50 an hour is 1750 with unit HOUR; $65,000 a year is 6500000 with unit YEAR.",
+      "required": ["currency", "unit"],
+      "properties": {
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3, "description": "ISO 4217 code, e.g. USD." },
+        "minAmount": { "type": "integer", "minimum": 0, "description": "Bottom of the stated range, in minor units." },
+        "maxAmount": { "type": "integer", "minimum": 0, "description": "Top of the stated range, in minor units. Equal to minAmount when the listing states one figure." },
+        "unit": { "type": "string", "maxLength": 32, "knownValues": ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"], "description": "Per what. Values follow schema.org unitText." }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "description": "A skill in the person's own words. Linking it to a shared vocabulary is optional.",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "maxLength": 1000, "maxGraphemes": 100 },
+        "externalRef": { "type": "string", "format": "uri", "maxLength": 2048, "description": "Optional link to a concept in a shared vocabulary, e.g. an ESCO skill URI (http://data.europa.eu/esco/skill/...)." }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Something an independent reader can check.",
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": { "type": "string", "maxLength": 64, "knownValues": ["url", "archive", "sha256"], "description": "url: a page that shows it. archive: a snapshot, e.g. on web.archive.org. sha256: hash of a saved copy." },
+        "value": { "type": "string", "maxLength": 2048 },
+        "note": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 }
+      }
+    },
+    "stageChange": {
+      "type": "object",
+      "required": ["stage", "at"],
+      "properties": {
+        "stage": { "type": "string", "maxLength": 64, "description": "One of the stage values of org.jason-edelman.jobs.application." },
+        "at": { "type": "string", "format": "datetime" },
+        "note": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 }
+      }
+    },
+    "nextStep": {
+      "type": "object",
+      "required": ["what"],
+      "properties": {
+        "what": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 },
+        "due": { "type": "string", "format": "datetime" }
+      }
+    }
+  }
+}

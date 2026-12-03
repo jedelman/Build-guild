@@ -1,0 +1,31 @@
+{
+  "lexicon": 1,
+  "id": "org.jason-edelman.jobs.report",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "One person's observation about a job listing: is it open, is it a real job, did the employer answer. Public. Nobody scores these; readers count them however they like.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["listing", "claim", "value", "observedAt", "createdAt"],
+        "properties": {
+          "listing": { "type": "string", "format": "uri", "maxLength": 2048, "description": "The listing, canonicalized the same way as a lead's url." },
+          "lead": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The lead this report answers, if any." },
+          "claim": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["listing.open", "listing.real", "employer.responded"],
+            "description": "listing.open: the listing still takes applications. listing.real: there is a job behind it that someone will be hired for. employer.responded: the employer replied to the reporter's application (reveals that the reporter applied)."
+          },
+          "value": { "type": "string", "enum": ["yes", "no", "unknown"], "description": "unknown is a real answer: looked, couldn't tell." },
+          "waitedDays": { "type": "integer", "minimum": 0, "description": "For employer.responded: days from applying to the reply, or to this report if there was none." },
+          "observedAt": { "type": "string", "format": "datetime", "description": "When the reporter saw what they report." },
+          "evidence": { "type": "array", "maxLength": 8, "items": { "type": "ref", "ref": "org.jason-edelman.jobs.defs#evidence" } },
+          "note": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
